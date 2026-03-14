@@ -84,6 +84,13 @@ android {
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 1
         versionName "1.0"
+        externalNativeBuild {
+            cmake {
+                // this tells CMake/NDK to link libc++ (shared or static)
+                arguments "-DANDROID_STL=c++_shared",
+                          "-DANDROID_CPP_FEATURES=rtti exceptions"
+            }
+        }
     }
     signingConfigs {
         debug {
@@ -105,6 +112,12 @@ android {
             proguardFiles getDefaultProguardFile("proguard-android.txt"), "proguard-rules.pro"
         }
     }
+
+    // Include the shared C++ runtime in the APK; realm's native binding
+    // depends on libc++_shared and it's not bundled automatically.
+    packagingOptions {
+        pickFirst "**/libc++_shared.so"
+    }
 }
 
 dependencies {
@@ -117,3 +130,5 @@ dependencies {
         implementation jscFlavor
     }
 }
+
+apply from: file("../../node_modules/react-native-vector-icons/fonts.gradle")
