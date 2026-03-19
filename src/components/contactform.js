@@ -1,7 +1,7 @@
 import { useState } from 'react';
-import { TextInput, Button, HelperText } from 'react-native-paper';
+import { TextInput, Button, HelperText, Surface, Text } from 'react-native-paper';
 
-const ContactForm = ({ contact = {}, onSubmit }) => {
+const ContactForm = ({ contact = {}, onSubmit, isOnline }) => {
   const [name, setName] = useState(contact.name || '');
   const [phone, setPhone] = useState(contact.phone || '');
   const [email, setEmail] = useState(contact.email || '');
@@ -31,7 +31,12 @@ const ContactForm = ({ contact = {}, onSubmit }) => {
   };
 
   return (
-    <>
+    <Surface style={{ margin: 12, padding: 16, borderRadius: 16 }}>
+      <Text variant="titleSmall" style={{ marginBottom: 8 }}>
+        {isOnline
+          ? 'Los cambios se guardan primero en Realm y luego pueden sincronizarse con un backend real.'
+          : 'Estas sin conexion. El cambio queda guardado en Realm y marcado como pendiente.'}
+      </Text>
       <TextInput
         label="Name"
         value={name}
@@ -72,9 +77,9 @@ const ContactForm = ({ contact = {}, onSubmit }) => {
         mode="contained"
         onPress={handleSubmit}
       >
-        Save
+        Guardar en Realm
       </Button>
-    </>
+    </Surface>
   );
 };
 

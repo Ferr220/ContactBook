@@ -3,10 +3,21 @@ import { createStackNavigator } from '@react-navigation/stack';
 import ContactListScreen from './screens/contactlistscreen.js';
 import ContactFormScreen from './screens/contactformscreen.js';
 import ContactViewScreen from './screens/contactviewscreen.js';
-import { IconButton, Provider as PaperProvider } from 'react-native-paper';
+import { DefaultTheme, IconButton, Provider as PaperProvider } from 'react-native-paper';
 import { ContactsProvider } from './context/contactscontex.js';
 
 const Stack = createStackNavigator();
+
+const theme = {
+  ...DefaultTheme,
+  colors: {
+    ...DefaultTheme.colors,
+    primary: '#0f766e',
+    secondary: '#f59e0b',
+    background: '#f8fafc',
+    surface: '#ffffff',
+  },
+};
 
 const HeaderBackButton = ({ navigation }) => (
   <IconButton
@@ -19,9 +30,8 @@ const HeaderBackButton = ({ navigation }) => (
 );
 
 export default function App() {
-  // no need to call the hook here – we just render the provider component
   return (
-    <PaperProvider>
+    <PaperProvider theme={theme}>
       <ContactsProvider>
         <NavigationContainer>
         <Stack.Navigator
@@ -39,13 +49,13 @@ export default function App() {
           <Stack.Screen
             name="contactlist"
             component={ContactListScreen}
-            options={{ title: 'Contacts' }}
+            options={{ title: 'Contact Book' }}
           />
           <Stack.Screen
             name="contactview"
             component={ContactViewScreen}
             options={({ navigation }) => ({
-              title: 'View Contact',
+              title: 'Detalle del contacto',
               headerBackVisible: false,
               headerLeft: () => <HeaderBackButton navigation={navigation} />,
             })}
@@ -54,7 +64,7 @@ export default function App() {
             name="contactform"
             component={ContactFormScreen}
             options={({ navigation }) => ({
-              title: 'Edit Contact',
+              title: 'Formulario de contacto',
               headerBackVisible: false,
               headerLeft: () => <HeaderBackButton navigation={navigation} />,
             })}

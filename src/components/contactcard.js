@@ -1,9 +1,17 @@
 import { Alert } from 'react-native';
-import { Card, Text, Avatar, IconButton } from 'react-native-paper';
+import { Card, Text, Avatar, Button, IconButton } from 'react-native-paper';
 import { useNavigation } from '@react-navigation/native';
 import { useContactsContext } from '../context/contactscontex.js';
 
-const ContactCard = ({ contact }) => {
+const statusLabels = {
+  synced: 'Sincronizado',
+  pending_create: 'Pendiente de alta',
+  pending_update: 'Pendiente de actualizacion',
+  pending_delete: 'Pendiente de eliminacion',
+  sync_error: 'Error de sincronizacion',
+};
+
+const ContactCard = ({ contact, isOnline, isSyncing, onSync }) => {
   const navigation = useNavigation();
   const { removeContact } = useContactsContext();
 
@@ -34,8 +42,27 @@ const ContactCard = ({ contact }) => {
       />
       <Card.Content>
         {contact.email && <Text>Email: {contact.email}</Text>}
+        <Text style={{ marginTop: 8 }}>
+          Estado: {statusLabels[contact.syncStatus] || 'Sin estado'}
+        </Text>
+        <Text>Ultima modificacion: {new Date(contact.lastModified).toLocaleString('es-CO')}</Text>
+        {contact.lastSyncedAt ? (
+          <Text>Ultima sincronizacion: {new Date(contact.lastSyncedAt).toLocaleString('es-CO')}</Text>
+        ) : (
+          <Text>Aun no se ha sincronizado.</Text>
+        )}
+        {contact.syncError ? (
+          <Text style={{ marginTop: 8, color: '#b91c1c' }}>{contact.syncError}</Text>
+        ) : null}
       </Card.Content>
       <Card.Actions>
+        <Button
+          mode="outlined"
+          onPress={onSync}
+          disabled={!isOnline || isSyncing || contact.syncStatus === 'synced'}
+        >
+          Intentar sync
+        </Button>
         <IconButton
           icon="pencil"
           size={20}

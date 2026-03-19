@@ -1,3 +1,29 @@
+## Contact Book Offline-First
+
+Este proyecto implementa una base offline-first real sobre Realm local:
+
+- Los contactos se guardan primero en Realm.
+- Cada cambio genera una operacion pendiente de sincronizacion.
+- La conectividad se comprueba contra red real con un probe HTTP periodico.
+- La sincronizacion usa un adaptador listo para conectar con una API externa.
+- No se usa un servidor simulado dentro de Realm.
+
+### Flujo principal
+
+1. Crear, editar o eliminar un contacto actualiza Realm al instante.
+2. Si la app esta offline, el cambio queda pendiente.
+3. Si hay conectividad y existe un backend configurado, la cola puede procesarse automaticamente o manualmente.
+
+### Archivos clave
+
+- `src/db/realm.js`: modelos y cola de sincronizacion local.
+- `src/services/connectivityservice.js`: comprobacion real de conectividad.
+- `src/services/contactsyncadapter.js`: adaptador para una API de sincronizacion externa.
+- `src/services/syncservice.js`: procesa operaciones pendientes usando el adaptador.
+- `src/context/contactscontex.js`: orquesta el estado de contactos, Realm y conectividad.
+
+## Base React Native
+
 This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
 
 # Getting Started
